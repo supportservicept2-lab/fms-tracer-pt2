@@ -1,0 +1,53 @@
+name: Deploy to Vercel
+
+# นำเว็บขึ้น Vercel เมื่อหน้าเว็บหรือการตั้งค่าลิงก์บน main เปลี่ยน
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'vercel.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # ใช้ขอสิทธิ์ชั่วคราวจาก Vercel จึงไม่ต้องเก็บ token
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  # รหัสอ้างอิงของทีมและโปรเจกต์ ไม่ใช่ข้อมูลลับ
+  VERCEL_TEAM_ID: team_cFpCDR9NCtLKuTFAq7I6uMV6
+  VERCEL_PROJECT_ID: prj_cioeOEVqa5nOQqBwc3VDjbtrZtwk
+  SITE_URL: https://fms-tracer-pt2.vercel.app
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@69.10.0
+
+      - name: Sign in to Vercel
+        uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ env.VERCEL_TEAM_ID }}
+
+      - name: Deploy to production
+        run: vercel deploy --prod --yes
+
+      - name: Check the live site
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 5 --retry-all-errors "$SITE_URL/" | grep -q 'FMS Tracer'
+          for path in upload dashboard; do
+            target=$(curl -sS -o /dev/null -w '%{redirect_url}' "$SITE_URL/$path")
+            echo "/$path -> $target"
+            [[ "$target" == https://script.google.com/* ]]
+          done

@@ -11,6 +11,13 @@
 ข้อมูลและรูปภาพยังอยู่ใน Google Sheet และ Google Drive ไม่มีการเก็บข้อมูลไว้บน Vercel หรือใน repository นี้
 ซอร์สโค้ดฝั่ง Apps Script (`Code.gs`) ไม่ได้อยู่ใน repository นี้
 
+## การนำขึ้นเว็บ
+
+เมื่อ `public/` หรือ `vercel.json` บน branch `main` เปลี่ยน GitHub Actions (`.github/workflows/deploy.yml`) จะนำเว็บขึ้น Vercel และตรวจลิงก์ให้
+สั่งเองได้ที่แท็บ **Actions → Deploy to Vercel → Run workflow**
+
+ระบบล็อกอินด้วย OIDC จึงไม่มี token เก็บใน GitHub สิทธิ์กำหนดไว้ที่ Vercel: Settings → Build and Deployment → OIDC Policies
+
 ## การดูแล
 
 - แก้ข้อความหน้าแรก: `public/index.html`
