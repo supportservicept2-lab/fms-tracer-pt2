@@ -1,0 +1,63 @@
+<!-- ธีม FMS Tracer: หน้า Dashboard · วางทั้งหมดไว้เหนือ </body> · ลบบล็อกนี้ออกเพื่อกลับไปใช้หน้าตาเดิม -->
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green-900:#0F4A3A;--green-800:#125C45;--green-700:#17704F;--green-600:#1F8A60;--green-500:#36A873;--green-400:#7CC79B;--green-200:#C5E5CF;--green-100:#DDF1E1;--green-50:#F1F8F1;--gray-line:#E0ECE3;--text:#1D322B;--muted:#4F665D;--bg:#F3F8F3;--track:#E9F2EB;--shadow:0 10px 26px rgba(15,74,58,.09);--shadow-lg:0 14px 32px rgba(15,74,58,.14)}
+#infog,#rptHost{--green-900:#14532d;--green-800:#166534;--green-700:#15803d;--green-600:#16a34a;--green-500:#22c55e;--green-400:#4ade80;--green-200:#bbf7d0;--green-100:#dcfce7;--green-50:#f0fdf4;--gray-line:#e5e7eb;--text:#1f2937;--muted:#6b7280;--bg:#f6faf7;--track:#eef2f0;--shadow:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);--shadow-lg:0 10px 25px -5px rgba(20,83,45,.10),0 8px 10px -6px rgba(20,83,45,.06);font-family:Sarabun,"Noto Sans Thai",sans-serif}
+body{font-family:Anuphan,"Noto Sans Thai",Sarabun,sans-serif}
+#report header{background:linear-gradient(165deg,#0F4A3A,#17704F);border-radius:34px}
+#report header h1{font-weight:700}
+#report header::after{background:rgba(205,235,98,.16)}
+#report .h-title{flex:1 1 320px}
+#report .h-badge{border-radius:22px}
+#report .btn-refresh,#report .btn-export{border-radius:24px;min-height:46px;box-shadow:none;font-weight:600;font-size:15px}
+#report .btn-export{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.55)}
+#report #btnRefresh{background:#CDEB62;color:#0F4A3A}
+#report .card,#report .fcard{border:0;border-radius:26px}
+#report .jci{border-radius:22px}
+#report .kpi{border:0;border-radius:26px}
+#report .kpi .bar{border-radius:50%}
+#report .kpi .n,#report .comp-info .big,#report .fcard-pct,#report .jci .d{font-weight:700}
+#report .sec-title{font-size:20px}
+#report .sec-title::before{width:10px;height:10px;border-radius:50%;background:#A9CF3C}
+#report .cat-legend-row.thresh{border-radius:18px;border:0;background:#E6F4CF}
+#report .lg-sq,#report .tt-dot{border-radius:50%}
+#report .cat-legend-row{font-size:14px}
+#report .ci{border-radius:50%;border-color:#D5E6DA;box-shadow:none}
+#report .tbl-title .ci{border-color:#fff}
+#report .tab,#report .dsel button{border-radius:24px;min-height:44px;font-size:14.5px}
+#report .tab.active{box-shadow:none}
+#report .tbl-title{border-radius:24px;background:#17704F;box-shadow:none}
+#report .filters input,#report .filters select{border-radius:22px;border:1.5px solid #7F998A;min-height:48px;padding-left:16px;font-size:16px}
+#report .btn-act,#report .btn-toggle{border-radius:24px;min-height:46px}
+#report .thumb,#report .ph-empty{border-radius:18px}
+@media(max-width:1180px){
+#tbody tr{border:0;border-radius:26px;padding:18px}
+#tbody td:nth-child(3),#tbody td:nth-child(4),#tbody td:nth-child(6){border-radius:16px}
+#tbody tr.cat-sep{border-radius:22px}
+}
+@media(max-width:900px){
+#report{padding-top:0;padding-bottom:130px}
+#report header{margin:0 -16px;border-radius:0 0 34px 34px;padding:22px 20px 24px}
+#report header h1{font-size:23px}
+#report #lnkUpload{display:none}
+#report .donut{margin:0 auto}
+#report .comp-info{text-align:center;flex-basis:100%}
+#report .comp-info .note{max-width:none}
+}
+.pt-nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(420px,calc(100% - 24px));display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;padding:7px;background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(15,74,58,.2);z-index:15;font:600 14px/1.2 Anuphan,"Noto Sans Thai",Sarabun,sans-serif}
+.pt-nav a,.pt-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;border-radius:22px;background:none;color:#35524A;font:inherit;text-decoration:none;cursor:pointer}
+.pt-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pt-nav .on{background:#E6F4CF;color:#0F4A3A}
+.pt-nav .mid{color:#0F4A3A;justify-content:flex-end}
+.pt-nav .mid i{display:grid;place-items:center;width:58px;height:58px;margin-top:-32px;border-radius:50%;background:#CDEB62;border:5px solid #fff;box-shadow:0 6px 16px rgba(15,74,58,.22)}
+.pt-nav .mid svg{width:27px;height:27px}
+.pt-nav a:focus-visible,.pt-nav button:focus-visible{outline:3px solid #0F4A3A;outline-offset:2px}
+@media(min-width:901px){.pt-nav{display:none}}
+@media print{.pt-nav{display:none}}
+</style>
+<nav class="pt-nav" aria-label="เมนูหลัก">
+<a href="https://fms-tracer-pt2.vercel.app" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V14H9v6.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg>หน้าหลัก</a>
+<a class="mid" href="https://script.google.com/macros/s/AKfycbw0SXidmv-Q6vLVbNTfU4Avhs83bTTvvgCBfXbiOuwNlcNnT008y3ufaOLj0uVjABLr6g/exec" target="_top"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5V9.5A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.5"/></svg></i>บันทึก</a>
+<a href="https://script.google.com/macros/s/AKfycbw0SXidmv-Q6vLVbNTfU4Avhs83bTTvvgCBfXbiOuwNlcNnT008y3ufaOLj0uVjABLr6g/exec?page=dash" class="on" aria-current="page" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/></svg>รายงาน</a>
+</nav>
+<!-- จบธีม FMS Tracer -->

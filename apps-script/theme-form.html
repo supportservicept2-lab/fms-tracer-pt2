@@ -1,0 +1,95 @@
+<!-- ธีม FMS Tracer: หน้าบันทึกข้อมูล · วางทั้งหมดไว้เหนือ </body> · ลบบล็อกนี้ออกเพื่อกลับไปใช้หน้าตาเดิม -->
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g9:#0F4A3A;--g7:#17704F;--g6:#1B7A5A;--g1:#E6F4E9;--g0:#F1F8F1;--ink:#1D322B;--mut:#4F665D;--line:#DCEADF;--lime:#CDEB62}
+body{font-family:Anuphan,"Noto Sans Thai",Sarabun,system-ui,sans-serif;background:#F3F8F3}
+header{background:linear-gradient(165deg,#0F4A3A,#17704F);border-radius:0 0 34px 34px;padding:20px 22px 44px;overflow:hidden}
+header h1{font-size:23px;font-weight:700}
+header p{font-size:15px;opacity:1}
+.pt-scene{margin:0 -22px -44px}
+.pt-scene svg{display:block;overflow:visible;width:100%;max-width:520px;margin:0 auto}
+body:has(#rec:not([hidden])) .pt-scene{display:none}
+main{position:relative;margin-top:-26px;padding:0 14px 24px}
+.steps{gap:4px;padding:6px;background:#fff;border-radius:30px;box-shadow:0 10px 26px rgba(15,74,58,.12)}
+.steps button{border-radius:24px;background:none;padding:9px 8px}
+.steps button b{font-weight:600}
+.steps button small{font-size:13px}
+.steps button.on{background:#E6F4CF;color:#0F4A3A}
+.card{border:0;border-radius:26px;padding:18px;box-shadow:0 10px 26px rgba(15,74,58,.09);margin-bottom:14px}
+#whoBar{padding:12px 12px 12px 18px}
+.reg .rt{font-size:22px;font-weight:700;color:#0F4A3A}
+label{font-size:15px;font-weight:600;color:#35524A;margin-bottom:6px}
+select,textarea,input[type=date],input[type=text],input[type=search],input[type=password]{border:1.5px solid #7F998A;border-radius:18px;padding:13px 16px;min-height:52px;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #9CCB3F;outline-offset:1px;border-color:#17704F}
+.btn{min-height:56px;border-radius:28px;font-size:18px;font-weight:700}
+.b-go{background:var(--lime);color:#0F4A3A}
+.b-go .spin{border-color:rgba(15,74,58,.25);border-top-color:#0F4A3A}
+.b-after{background:#17704F}
+.b-before{border:2px dashed #1B7A5A;background:#F7FBF4}
+.btn.b-line{border:1.5px solid #17704F;padding:8px 16px}
+.b-gray,.close,#whoBar button{background:#EAF3EC!important;color:#0F4A3A}
+.chip{font-weight:600;border-color:#C4D8CB}
+.chip.on{background:#17704F;border-color:#17704F}
+.chip.cat{padding:5px 16px 5px 5px}
+.ci{border-radius:50%;box-shadow:none}
+.pill{font-weight:700;padding:5px 13px}
+.no,td.c-no,td.c-loc{font-weight:700}
+.tbl-wrap{border:0;border-radius:26px;box-shadow:0 10px 26px rgba(15,74,58,.09)}
+.thumb,.ph-empty,.th,.ifph img,.prev{border-radius:18px}
+.ph-empty{color:#2B6B4F;border-color:#8DB79C}
+.sheet{background:rgba(15,58,46,.5)}
+.panel{border-radius:32px 32px 0 0;padding:22px 18px 32px}
+.panel h2{font-weight:700;font-size:21px;margin-bottom:10px}
+.close{width:44px;height:44px}
+.st-opt{border-radius:27px;min-height:54px;font-weight:600}
+.st-opt.cur{background:#E6F4CF;border-color:#17704F}
+.lock{border-radius:20px;padding:14px 16px}
+.toast{border-radius:24px;bottom:120px;font-weight:600}
+.foot{font-size:13px;padding-bottom:24px}
+@media(max-width:900px){
+body{padding-bottom:110px}
+.foot{padding-bottom:16px}
+tbody tr.it{border:0;border-radius:26px;padding:18px;box-shadow:0 10px 26px rgba(15,74,58,.09)}
+td.c-bld,td.c-fl,td.c-own{border-radius:16px;padding:9px 12px!important}
+tbody tr.cat-sep{border-radius:22px}
+tr.cat-sep td{background:#17704F;font-weight:700}
+}
+.pt-nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(420px,calc(100% - 24px));display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;padding:7px;background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(15,74,58,.2);z-index:15;font:600 14px/1.2 Anuphan,"Noto Sans Thai",Sarabun,sans-serif}
+.pt-nav a,.pt-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;border-radius:22px;background:none;color:#35524A;font:inherit;text-decoration:none;cursor:pointer}
+.pt-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pt-nav .on{background:#E6F4CF;color:#0F4A3A}
+.pt-nav .mid{color:#0F4A3A;justify-content:flex-end}
+.pt-nav .mid i{display:grid;place-items:center;width:58px;height:58px;margin-top:-32px;border-radius:50%;background:#CDEB62;border:5px solid #fff;box-shadow:0 6px 16px rgba(15,74,58,.22)}
+.pt-nav .mid svg{width:27px;height:27px}
+.pt-nav a:focus-visible,.pt-nav button:focus-visible{outline:3px solid #0F4A3A;outline-offset:2px}
+@media(min-width:901px){.pt-nav{display:none}}
+</style>
+<div class="pt-scene" id="ptScene"><svg viewBox="0 0 390 170" aria-hidden="true" focusable="false">
+<g fill="#1E7A5B"><path d="M-900 170v-52c300-30 620-34 900-22 40-26 84-30 126-10 44-30 104-34 146-6 40-18 82-16 118 6 280-8 600-4 900 32v52z"/></g>
+<g fill="#2B8C6A"><rect x="18" y="66" width="34" height="80" rx="5"/><rect x="58" y="86" width="26" height="60" rx="5"/><rect x="318" y="58" width="32" height="88" rx="5"/><rect x="354" y="82" width="30" height="64" rx="5"/></g>
+<g fill="#5FB08F" opacity=".7"><path d="M26 78h6v6h-6zM38 78h6v6h-6zM26 92h6v6h-6zM38 92h6v6h-6zM326 70h6v6h-6zM338 70h6v6h-6zM326 84h6v6h-6zM338 84h6v6h-6z"/></g>
+<g fill="#fff" opacity=".2"><path d="M44 36a11 11 0 0 1 20-5 9 9 0 0 1 15 5 7 7 0 0 1 0 13H42a7 7 0 0 1 2-13zM300 26a10 10 0 0 1 18-4 8 8 0 0 1 14 5 6 6 0 0 1 0 11h-34a6 6 0 0 1 2-12z"/></g>
+<rect x="96" y="66" width="60" height="84" rx="7" fill="#E9F3E6"/><rect x="230" y="66" width="60" height="84" rx="7" fill="#E9F3E6"/>
+<rect x="144" y="28" width="98" height="122" rx="9" fill="#FFFDF5"/>
+<path d="M138 38a10 10 0 0 1 10-10h90a10 10 0 0 1 10 10v4H138z" fill="#E8875B"/><path d="M92 74a8 8 0 0 1 8-8h44v12H92zM242 66h44a8 8 0 0 1 8 8v4h-52z" fill="#E8875B"/>
+<circle cx="193" cy="60" r="13" fill="#1B7A4B"/><path d="M193 53v14M186 60h14" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+<g fill="#A9D9C6"><rect x="154" y="80" width="17" height="14" rx="3"/><rect x="184" y="80" width="17" height="14" rx="3"/><rect x="214" y="80" width="17" height="14" rx="3"/><rect x="154" y="101" width="17" height="14" rx="3"/><rect x="214" y="101" width="17" height="14" rx="3"/><rect x="104" y="88" width="15" height="13" rx="3"/><rect x="126" y="88" width="13" height="13" rx="3"/><rect x="104" y="110" width="15" height="13" rx="3"/><rect x="126" y="110" width="13" height="13" rx="3"/><rect x="248" y="88" width="13" height="13" rx="3"/><rect x="268" y="88" width="15" height="13" rx="3"/><rect x="248" y="110" width="13" height="13" rx="3"/><rect x="268" y="110" width="15" height="13" rx="3"/></g>
+<rect x="180" y="112" width="26" height="38" rx="4" fill="#2B8C6A"/><path d="M193 112v38" stroke="#FFFDF5" stroke-width="2"/><rect x="172" y="104" width="42" height="8" rx="4" fill="#F2C14E"/>
+<path d="M-900 170v-8c300-6 600-10 900-14 60-9 120-11 195-11s140 3 195 11c300 4 600 8 900 14v8z" fill="#8CC66A"/><path d="M168 170c4-10 9-17 14-22h22c6 5 12 12 16 22z" fill="#F3E3BE"/>
+<g fill="#4E9F5B"><circle cx="30" cy="132" r="20"/><circle cx="50" cy="140" r="14"/><circle cx="368" cy="128" r="21"/></g><g fill="#B9DB63"><circle cx="76" cy="146" r="11"/><circle cx="340" cy="144" r="12"/></g>
+<path d="M30 136v24M368 132v28" stroke="#6B4E36" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(6 -17)"><path d="M300 164v-14M310 164v-14" stroke="#24423A" stroke-width="7" stroke-linecap="round"/><path d="M292 150v-20a9 9 0 0 1 9-9h8a9 9 0 0 1 9 9v20z" fill="#F2C14E"/><path d="M292 137h26" stroke="#fff" stroke-width="4"/><path d="M296 128l-13 7-3-9" fill="none" stroke="#F1B98F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="273" y="110" width="12" height="19" rx="3" fill="#143C31"/><rect x="275" y="113" width="8" height="12" rx="1" fill="#D4F06B"/><circle cx="305" cy="110" r="11" fill="#F1B98F"/><path d="M292 107a13 13 0 0 1 26 0z" fill="#fff"/><path d="M288 107h32" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="300" cy="112" r="1.5" fill="#24423A"/><path d="M299 116q3 2 5 0" stroke="#24423A" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
+</svg></div>
+<nav class="pt-nav" aria-label="เมนูหลัก">
+<a href="https://fms-tracer-pt2.vercel.app" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V14H9v6.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg>หน้าหลัก</a>
+<button type="button" class="mid" id="ptAdd"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>เพิ่มประเด็น</button>
+<a href="https://script.google.com/macros/s/AKfycbw0SXidmv-Q6vLVbNTfU4Avhs83bTTvvgCBfXbiOuwNlcNnT008y3ufaOLj0uVjABLr6g/exec?page=dash" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/></svg>รายงาน</a>
+</nav>
+<script>
+document.querySelector('header').appendChild(document.getElementById('ptScene'));
+document.getElementById('ptAdd').addEventListener('click', function () {
+  var target = document.getElementById('rec').hidden ? 'fullname' : 'addIssue';
+  if (target === 'addIssue') document.getElementById(target).click(); else document.getElementById(target).focus();
+});
+</script>
+<!-- จบธีม FMS Tracer -->

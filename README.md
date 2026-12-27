@@ -23,6 +23,12 @@
 1. **Token:** GitHub → Settings → Secrets and variables → Actions → secret ชื่อ `VERCEL_TOKEN` ต้องเปลี่ยนก่อนวันหมดอายุ และห้ามใส่ในโค้ดหรือแชต
 2. **OIDC (ไม่ต้องเก็บ token):** Vercel → Settings → Build and Deployment → OIDC Policies
 
+## ธีมของหน้าใน Apps Script
+
+`apps-script/theme-form.html` (หน้าบันทึก) และ `apps-script/theme-dashboard.html` (Dashboard) เปลี่ยนเฉพาะหน้าตาและเมนูล่าง
+ไม่แตะโค้ดบันทึกข้อมูล วิธีติดตั้ง: วางทั้งไฟล์ไว้เหนือ `</body>` ของไฟล์ HTML นั้นใน Apps Script แล้ว Deploy เป็น New version
+วิธีย้อนกลับ: ลบบล็อกที่วาง หรือเลือก version เดิมใน Manage deployments
+
 ## การดูแล
 
 - แก้ข้อความหน้าแรก: `public/index.html`
