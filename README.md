@@ -13,8 +13,10 @@
 
 ## การนำขึ้นเว็บ
 
-เมื่อ `public/` หรือ `vercel.json` บน branch `main` เปลี่ยน GitHub Actions (`.github/workflows/deploy.yml`) จะนำเว็บขึ้น Vercel และตรวจลิงก์ให้
-สั่งเองได้ที่แท็บ **Actions → Deploy to Vercel → Run workflow**
+**สถานะ: ยังไม่อัปเดตอัตโนมัติ** การแก้โค้ดบน GitHub ยังไม่ทำให้เว็บเปลี่ยน ต้องนำขึ้น Vercel แยกต่างหาก
+
+สิ่งที่ค้าง: GitHub Actions (`.github/workflows/deploy.yml`) ยังไม่ได้รับสิทธิ์จาก Vercel เมื่อตั้งสิทธิ์แล้ว
+ให้ทดสอบที่แท็บ **Actions → Deploy to Vercel → Run workflow** ถ้าผ่าน จึงเปิด `push` ในไฟล์นั้นกลับมา
 
 การล็อกอิน Vercel ใช้ได้ 2 วิธี ถ้ามี secret `VERCEL_TOKEN` ระบบจะใช้วิธีที่ 1 ก่อน
 

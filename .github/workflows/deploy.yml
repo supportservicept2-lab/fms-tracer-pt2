@@ -1,12 +1,11 @@
 name: Deploy to Vercel
 
-# นำเว็บขึ้น Vercel เมื่อหน้าเว็บหรือการตั้งค่าลิงก์บน main เปลี่ยน
+# พักการรันอัตโนมัติไว้จนกว่าจะตั้งสิทธิ์ Vercel เสร็จ (ดู README) ตอนนี้สั่งรันเองได้อย่างเดียว
+# เมื่อรันเองผ่านแล้ว ให้เปิด push กลับมา:
+#   push:
+#     branches: [main]
+#     paths: ['public/**', 'vercel.json']
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'public/**'
-      - 'vercel.json'
   workflow_dispatch:
 
 permissions:
