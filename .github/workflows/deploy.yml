@@ -45,7 +45,8 @@ jobs:
       - name: Check the live site
         run: |
           set -euo pipefail
-          curl -fsS --retry 5 --retry-all-errors "$SITE_URL/" | grep -q 'FMS Tracer'
+          page=$(curl -fsS --retry 5 --retry-all-errors "$SITE_URL/")
+          [[ "$page" == *'FMS Tracer'* ]]
           for path in upload dashboard; do
             target=$(curl -sS -o /dev/null -w '%{redirect_url}' "$SITE_URL/$path")
             echo "/$path -> $target"
