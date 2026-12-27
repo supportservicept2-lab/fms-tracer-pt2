@@ -33,6 +33,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # แสดงแค่ว่ามีหรือไม่มี ไม่แสดงค่า
+      - name: Check which credentials exist
+        env:
+          TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          AS_VARIABLE: ${{ vars.VERCEL_TOKEN != '' }}
+        run: |
+          echo "repository secret VERCEL_TOKEN: $([[ -n "$TOKEN" ]] && echo found || echo missing)"
+          echo "saved as a plain variable instead: $AS_VARIABLE"
+
       - name: Install Vercel CLI
         run: npm install --global vercel@69.10.0
 
