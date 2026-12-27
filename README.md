@@ -16,7 +16,10 @@
 เมื่อ `public/` หรือ `vercel.json` บน branch `main` เปลี่ยน GitHub Actions (`.github/workflows/deploy.yml`) จะนำเว็บขึ้น Vercel และตรวจลิงก์ให้
 สั่งเองได้ที่แท็บ **Actions → Deploy to Vercel → Run workflow**
 
-ระบบล็อกอินด้วย OIDC จึงไม่มี token เก็บใน GitHub สิทธิ์กำหนดไว้ที่ Vercel: Settings → Build and Deployment → OIDC Policies
+การล็อกอิน Vercel ใช้ได้ 2 วิธี ถ้ามี secret `VERCEL_TOKEN` ระบบจะใช้วิธีที่ 1 ก่อน
+
+1. **Token:** GitHub → Settings → Secrets and variables → Actions → secret ชื่อ `VERCEL_TOKEN` ต้องเปลี่ยนก่อนวันหมดอายุ และห้ามใส่ในโค้ดหรือแชต
+2. **OIDC (ไม่ต้องเก็บ token):** Vercel → Settings → Build and Deployment → OIDC Policies
 
 ## การดูแล
 

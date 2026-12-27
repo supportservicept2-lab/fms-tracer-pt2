@@ -11,7 +11,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # ใช้ขอสิทธิ์ชั่วคราวจาก Vercel จึงไม่ต้องเก็บ token
+  id-token: write # ใช้ขอสิทธิ์ชั่วคราวจาก Vercel (OIDC) เมื่อไม่ได้ตั้ง secret VERCEL_TOKEN
 
 concurrency:
   group: deploy-production
@@ -28,6 +28,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      HAS_TOKEN: ${{ secrets.VERCEL_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -36,6 +38,7 @@ jobs:
 
       - name: Sign in to Vercel
         id: signin
+        if: env.HAS_TOKEN != 'true'
         uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
         with:
           team: ${{ env.VERCEL_TEAM_ID }}
@@ -58,6 +61,9 @@ jobs:
             --data-urlencode "subject_token=$jwt" | jq '{error, error_description}'
 
       - name: Deploy to production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN || env.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ env.VERCEL_TEAM_ID }}
         run: vercel deploy --prod --yes
 
       - name: Check the live site
