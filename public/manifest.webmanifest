@@ -1,0 +1,20 @@
+{
+  "name": "FMS Tracer รพ.พญาไท 2",
+  "short_name": "FMS Tracer",
+  "lang": "th",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F3F8F3",
+  "theme_color": "#0F4A3A",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "บันทึกประเด็น", "url": "/upload" },
+    { "name": "Dashboard", "url": "/dashboard" }
+  ]
+}
